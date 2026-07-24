@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+public/build/
+
+# Laravel
+apps/api/storage/*.key
+apps/api/storage/logs/
+apps/api/bootstrap/cache/*.php
+
+# Vite
+apps/web/.vite/
+
+# WhatsApp / Baileys
+apps/whatsapp-gateway/auth/
+apps/whatsapp-gateway/sessions/
+
+# Docker volumes
+.docker/
+postgres-data/
+ollama-data/
+
+# IDE
+.idea/
+.vscode/
