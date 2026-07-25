@@ -19,8 +19,12 @@
 - `tenants.slug`
 - `users.tenant_id`
 - `users.email`
-- `professionals.tenant_id`
 - `services.tenant_id`
+- `services.tenant_id, services.name` unico
+- `services.tenant_id, services.active`
+- `professionals.tenant_id`
+- `professionals.tenant_id, professionals.active`
+- `professional_services.professional_id, professional_services.service_id` unico
 - `customers.tenant_id, customers.phone`
 - `appointments.tenant_id, starts_at`
 - `appointments.professional_id, starts_at, ends_at`

@@ -32,11 +32,19 @@ URLs locais padrao:
 - Web: `http://localhost:5173`
 - API health: `http://localhost:8000/api/health`
 - Database health: `http://localhost:8000/api/health/database`
+- Servicos: `http://localhost:5173/services`
+- Profissionais: `http://localhost:5173/professionals`
 - WhatsApp Gateway: `http://localhost:3001/health`
 - Gateway -> API: `http://localhost:3001/health/api`
 - Ollama: `http://localhost:11434/api/version`
 
 O PostgreSQL usa a porta externa `5433` por padrao para evitar conflito com instalacoes locais; dentro da rede Docker, a API usa `postgres:5432`.
+
+## Fluxo vertical atual
+
+A TASK-003 adicionou CRUD inicial de servicos e profissionais, vinculo profissional-servico, tenant demo `barbearia-demo`, isolamento por `X-Tenant-Slug` e telas React com React Router e TanStack Query.
+
+O header de tenant e temporario para desenvolvimento local e sera substituido por autenticacao real em tarefa futura.
 
 ## Comandos uteis
 
@@ -67,6 +75,8 @@ docker compose exec ollama ollama pull llama3.2:1b
 - [Ambiente local](docs/development/local-environment.md)
 - [Troubleshooting](docs/development/troubleshooting.md)
 - [Arquitetura geral](docs/architecture/overview.md)
+- [Tenant de desenvolvimento](docs/architecture/development-tenant-context.md)
+- [Servicos e profissionais](docs/domain/services-and-professionals.md)
 - [ADRs](docs/adr/README.md)
 
 ## Licenca

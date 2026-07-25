@@ -18,10 +18,21 @@ Endpoints publicos sao aqueles consumidos pelo painel administrativo autenticado
 
 ## Cadastros
 
-- `GET /api/customers`
-- `GET /api/professionals`
 - `GET /api/services`
+- `POST /api/services`
+- `GET /api/services/{service}`
+- `PATCH /api/services/{service}`
+- `PATCH /api/services/{service}/status`
+- `GET /api/professionals`
+- `POST /api/professionals`
+- `GET /api/professionals/{professional}`
+- `PATCH /api/professionals/{professional}`
+- `PATCH /api/professionals/{professional}/status`
+- `PUT /api/professionals/{professional}/services`
+- `GET /api/customers`
 - `GET /api/business-hours`
+
+Listagens de servicos e profissionais aceitam `page`, `per_page`, `search` e `active`. Profissionais tambem aceitam `service_id`.
 
 ## Conversas e IA
 

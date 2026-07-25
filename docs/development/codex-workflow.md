@@ -1,5 +1,21 @@
 # Workflow Codex
 
+## Gate obrigatorio de backlog
+
+Antes de qualquer implementacao, Codex deve:
+
+1. Localizar o arquivo da tarefa em `docs/backlog/`.
+2. Ler o arquivo completo.
+3. Verificar se o campo `Status` esta como `READY`.
+4. Conferir dependencias, decisoes pendentes, criterios de aceite e escopo.
+5. Planejar a implementacao somente dentro do escopo documentado.
+
+Se o status for `DRAFT`, `BACKLOG`, `TO DO` ou `BLOCKED`, Codex deve parar e informar:
+
+`A tarefa ainda nao esta com Status: READY. Nao vou implementar sem revisao humana.`
+
+Durante a execucao, Codex deve atualizar o status para `IN PROGRESS`. Ao finalizar a implementacao, deve atualizar para `IN REVIEW`, registrar a execucao em `docs/ai-assisted-development/` e atualizar `docs/backlog/board.md`. O status `DONE` deve ser usado apos validacao humana.
+
 ## Antes da implementacao
 
 1. Ler a documentacao.

@@ -15,6 +15,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'development_tenant_slug' => env('DEVELOPMENT_TENANT_SLUG', 'barbearia-demo'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

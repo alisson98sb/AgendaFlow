@@ -30,7 +30,9 @@ Campos: `id`, `tenant_id`, `name`, `description`, `duration_minutes`, `price`, `
 
 Relaciona profissionais e servicos.
 
-Campos: `id`, `professional_id`, `service_id`, `custom_duration_minutes`, `custom_price`.
+Campos: `id`, `professional_id`, `service_id`, `custom_duration_minutes`, `custom_price`, `created_at`, `updated_at`.
+
+Na TASK-003, o relacionamento e sincronizado pela API de profissionais. A combinacao `professional_id + service_id` e unica, e os dois lados devem pertencer ao mesmo tenant.
 
 ## Customer
 

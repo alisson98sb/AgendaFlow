@@ -24,3 +24,9 @@ O sistema sera multiempresa desde o inicio. A estrategia inicial usa `tenant_id`
 - AIInteraction.
 
 `ProfessionalService` deriva o tenant pelo profissional e servico relacionados.
+
+## Contexto provisiorio de desenvolvimento
+
+Na TASK-003, o tenant atual e resolvido por `X-Tenant-Slug` ou, em ambiente `local`/`testing`, por `DEVELOPMENT_TENANT_SLUG`.
+
+Esse mecanismo nao usa `tenant_id` do body, nao escolhe o primeiro tenant do banco e nao representa autenticacao real. Ele sera substituido por usuario autenticado associado ao tenant.
