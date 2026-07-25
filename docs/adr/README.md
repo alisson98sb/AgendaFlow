@@ -11,3 +11,4 @@ ADRs registram decisoes arquiteturais relevantes do AgendaFlow AI.
 - [ADR-005 - Ollama e Llama](ADR-005-ollama-llama.md)
 - [ADR-006 - Multi-tenancy por tenant_id](ADR-006-multi-tenancy.md)
 - [ADR-007 - Ambiente Docker local](ADR-007-docker-local-environment.md)
+- [ADR-008 - Contexto de tenant de desenvolvimento](ADR-008-development-tenant-context.md)

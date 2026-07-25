@@ -1,72 +1,64 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-import { getApiHealth } from './lib/api'
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
+
+const navItems = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/services', label: 'Servicos' },
+  { to: '/professionals', label: 'Profissionais' },
+]
 
 function App() {
-  const [apiStatus, setApiStatus] = useState<'loading' | 'online' | 'offline'>(
-    'loading',
-  )
+  const location = useLocation()
 
-  useEffect(() => {
-    let isMounted = true
-
-    getApiHealth()
-      .then((health) => {
-        if (isMounted) {
-          setApiStatus(health.status === 'ok' ? 'online' : 'offline')
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setApiStatus('offline')
-        }
-      })
-
-    return () => {
-      isMounted = false
-    }
-  }, [])
+  if (location.pathname === '/') {
+    return <Navigate to="/dashboard" replace />
+  }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100">
-      <section className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-12">
-        <div className="max-w-2xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-normal text-cyan-300">
-            Ambiente local
-          </p>
-          <h1 className="text-4xl font-semibold tracking-normal sm:text-6xl">
-            AgendaFlow AI
-          </h1>
-          <p className="mt-4 text-xl text-slate-300">Ambiente em execução</p>
-        </div>
+    <main className="min-h-screen bg-zinc-50 text-zinc-950">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-zinc-200 bg-white px-5 py-6 md:block">
+        <h1 className="text-xl font-semibold tracking-normal">AgendaFlow AI</h1>
+        <nav className="mt-8 space-y-1">
+          {navItems.map((item) => (
+            <Link
+              className={`block rounded-md px-3 py-2 text-sm font-medium ${
+                location.pathname.startsWith(item.to)
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+              }`}
+              key={item.to}
+              to={item.to}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </aside>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          <StatusCard label="Web" value="online" />
-          <StatusCard
-            label="API"
-            value={
-              apiStatus === 'loading'
-                ? 'Verificando...'
-                : apiStatus === 'online'
-                  ? 'API online'
-                  : 'API indisponível'
-            }
-          />
-          <StatusCard label="Gateway" value="Aguardando health check" />
+      <section className="md:pl-64">
+        <header className="border-b border-zinc-200 bg-white px-5 py-4 md:hidden">
+          <h1 className="text-lg font-semibold tracking-normal">AgendaFlow AI</h1>
+          <nav className="mt-4 flex gap-2 overflow-x-auto">
+            {navItems.map((item) => (
+              <Link
+                className={`rounded-md px-3 py-2 text-sm font-medium ${
+                  location.pathname.startsWith(item.to)
+                    ? 'bg-zinc-950 text-white'
+                    : 'bg-zinc-100 text-zinc-700'
+                }`}
+                key={item.to}
+                to={item.to}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </header>
+
+        <div className="mx-auto max-w-7xl px-5 py-8">
+          <Outlet />
         </div>
       </section>
     </main>
-  )
-}
-
-function StatusCard({ label, value }: { label: string; value: string }) {
-  return (
-    <article className="rounded-md border border-slate-800 bg-slate-900 p-5">
-      <h2 className="text-sm font-medium uppercase tracking-normal text-slate-400">
-        {label}
-      </h2>
-      <p className="mt-3 text-lg font-semibold text-white">{value}</p>
-    </article>
   )
 }
 

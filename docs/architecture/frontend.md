@@ -43,3 +43,11 @@ O calendario devera permitir visualizacao diaria, semanal e mensal, filtros por 
 O painel deve apresentar historico completo da conversa, cliente, telefone, status, bot ou humano, intencao detectada, ultima ferramenta utilizada e proximos compromissos.
 
 O monitoramento de IA deve exibir mensagem recebida, contexto enviado, modelo, versao do prompt, intencao, ferramenta, argumentos, resposta bruta, duracao, tokens quando disponiveis, sucesso ou erro.
+
+## Estado apos TASK-003
+
+O React possui layout administrativo inicial com rotas para `/dashboard`, `/services` e `/professionals`.
+
+As telas de servicos e profissionais usam React Router, TanStack Query, camada centralizada de API, filtros, paginacao, estados de loading, erro e vazio, alem de forms tipados com estado local.
+
+O header temporario `X-Tenant-Slug` e enviado pela camada `src/lib/api.ts` usando `VITE_DEVELOPMENT_TENANT_SLUG`.

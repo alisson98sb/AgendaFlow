@@ -58,6 +58,14 @@ docker compose exec whatsapp-gateway npm run lint
 docker compose exec whatsapp-gateway npm run build
 ```
 
+Para criar ou atualizar o tenant demo da TASK-003:
+
+```powershell
+docker compose exec api php artisan migrate --seed
+```
+
+O painel envia `X-Tenant-Slug` usando `VITE_DEVELOPMENT_TENANT_SLUG`, com valor padrao `barbearia-demo`.
+
 ## Parada e limpeza
 
 ```powershell

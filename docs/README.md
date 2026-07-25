@@ -18,6 +18,7 @@ Esta pasta concentra as decisoes de produto, arquitetura, dominio, API, banco de
 - [Gateway WhatsApp](architecture/whatsapp-gateway.md)
 - [Agente de IA](architecture/ai-agent.md)
 - [Multi-tenancy](architecture/multi-tenancy.md)
+- [Tenant de desenvolvimento](architecture/development-tenant-context.md)
 - [Seguranca](architecture/security.md)
 - [Observabilidade](architecture/observability.md)
 - [Diagramas](architecture/diagrams.md)
@@ -30,6 +31,7 @@ Esta pasta concentra as decisoes de produto, arquitetura, dominio, API, banco de
 - [Regras de disponibilidade](domain/availability-rules.md)
 - [Conversas](domain/conversations.md)
 - [Intencoes de IA](domain/ai-intents.md)
+- [Servicos e profissionais](domain/services-and-professionals.md)
 
 ## API
 
@@ -60,6 +62,8 @@ Esta pasta concentra as decisoes de produto, arquitetura, dominio, API, banco de
 
 - [Marcos](roadmap/milestones.md)
 - [Backlog](roadmap/backlog.md)
+- [Backlog detalhado](backlog/README.md)
+- [Board do backlog](backlog/board.md)
 - [Primeira entrega](roadmap/first-delivery.md)
 - [ADRs](adr/README.md)
 - [Prompts](prompts/README.md)
